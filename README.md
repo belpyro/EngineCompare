@@ -1,45 +1,59 @@
 # Engine Compare
 
-Сравнение двигателей в VAB и SPH для KSP 1.12.5. Окно использует игровую тему KSP, в том числе текстуры ZTheme через HUDReplacer.
+Compare engines in the VAB and SPH in KSP 1.12.5. The window uses the game's KSP
+skin, including ZTheme textures supplied through HUDReplacer.
 
-## В редакторе
+## In the editor
 
-- Откройте окно кнопкой со столбиками на панели приложений.
-- Нажмите **Из каталога**, найдите деталь или конфигурацию RealFuels по названию и добавьте её. В карьере каталог показывает исследованные детали и конфигурации с отметкой о покупке, если статус доступен.
-- Для двигателя на ракете откройте его меню правой кнопкой и нажмите **Добавить к сравнению**. Повторное добавление той же детали обновит её параметры. У детали с несколькими режимами каждый режим получает свою колонку.
-- Кнопка **За базу** пересчитывает разницу для всех колонок. В широких сравнениях таблица прокручивается, а названия параметров остаются слева.
+- Open the window with the bar-chart button on the application launcher.
+- Click **From catalog**, search for a part or RealFuels configuration by name,
+  and add it. In Career mode, the catalog shows researched parts and
+  configurations, with purchase status when available.
+- For an engine already on the craft, open its right-click menu and choose
+  **Add to comparison**. Adding the same part again updates its parameters.
+  Each mode of a multimode engine gets its own column.
+- **Set as baseline** recalculates the differences for all columns. Wide
+  comparisons scroll while parameter names remain on the left.
 
-Тяга и минимальный дроссель показаны по номинальным характеристикам двигателя. Для двигателей с постоянным массовым расходом тяга при 1 атм вычисляется из тяги и Isp в вакууме и Isp при 1 атм. Стоимость детали показана без ресурсов и без разового взноса за открытие конфигурации. Прочерк означает, что параметр недоступен для выбранного двигателя или его нельзя надёжно рассчитать из конфигурации.
+Thrust and minimum throttle use the engine's nominal specifications. For engines
+with constant mass flow, sea-level thrust is calculated from vacuum thrust,
+vacuum Isp and Isp at 1 atm. Part cost excludes resources and the one-time
+configuration unlock cost. A dash means that the parameter is unavailable for
+that engine or cannot be calculated reliably from its configuration.
 
-## Сборка и установка
+## Building and installation
 
-Нужны Python 3, Mono с `mcs` и сборки из установленной копии KSP.
+Requirements: Python 3, Mono with `mcs`, and assemblies from an installed copy
+of KSP.
 
 ```sh
 python3 build.py --ksp-root /path/to/KSP
 ```
 
-Скрипт компилирует плагин, проверяет расчёты и совместимость типов с указанной установкой. Готовая папка `dist/GameData/EngineCompare` копируется в `GameData` игры. ModuleManager добавляет кнопку в меню детали. Для загрузки плагина требуется запустить KSP заново.
+The script compiles the plugin, checks the calculations and validates type
+compatibility against the selected installation. Copy the resulting
+`dist/GameData/EngineCompare` folder into the game's `GameData` folder.
+ModuleManager adds the part-menu button. Restart KSP to load the plugin.
 
-## Пакет релиза и метаданные CKAN
+## Release packages and CKAN metadata
 
-`release.json` задаёт версию 0.1.0, совместимость с KSP 1.12.5, зависимости
-и точный список файлов пакета. После успешной сборки автоматически запускается
-`scripts/package.py`. Результат:
+`release.json` defines version 0.1.0, KSP 1.12.5 compatibility, dependencies
+and the exact list of packaged files. A successful build automatically runs
+`scripts/package.py`. Its outputs are:
 
 - `dist/EngineCompare-0.1.0.zip`
 - `dist/EngineCompare-0.1.0.zip.sha256`
 - `dist/EngineCompare-0.1.0.ckan`
 - `dist/EngineCompare.version`
 
-CKAN устанавливает только каталог `GameData/EngineCompare` из ZIP. В него входят
-собственные DLL, ресурсы, файл версии, README и лицензия MIT. Библиотеки игры
-и сторонних модов, рабочие настройки, сохранения и резервные копии исключены.
-`NetKAN/EngineCompare.netkan` подготовлен для GitHub Releases; наличие этого
-файла само по себе не добавляет мод в общий каталог CKAN. Ссылки метаданных
-рассчитаны на тег `v0.1.0` и станут доступны после публикации релиза.
+CKAN installs only `GameData/EngineCompare` from the ZIP. It contains this mod's DLLs,
+resources, version file, README and MIT license. Game and third-party mod
+libraries, working settings, saves and backups are excluded.
+`NetKAN/EngineCompare.netkan` is prepared for GitHub Releases; its presence alone
+does not add the mod to the public CKAN catalog. Metadata URLs use the
+`v0.1.0` release tag and are available once that release is published.
 
-После изменения `release.json` обновите исходные метаданные перед сборкой:
+After changing `release.json`, synchronize source metadata before building:
 
 ```sh
 python3 scripts/package.py --sync-metadata
@@ -47,29 +61,29 @@ python3 scripts/package.py --sync-metadata
 
 ## CI/CD
 
-`.github/workflows/ci.yml` запускается при push, pull request и вручную.
-Среда — GitHub-hosted Ubuntu 24.04, Python 3.12 и Mono/.NET Framework 4.8.
-Официальные Actions закреплены по проверенным SHA коммитов. Публичные API
-KSP, зависимости модов и схемы CKAN закреплены по SHA-256 в `ci.json`.
-Приватные DLL игры и персональный токен для сборки не требуются.
+`.github/workflows/ci.yml` runs on pushes, pull requests and manual workflow
+runs. It uses GitHub-hosted Ubuntu 24.04, Python 3.12 and Mono/.NET Framework
+4.8 references. Official Actions are pinned to verified commit SHAs. Public KSP
+API archives, mod dependencies and CKAN schemas are pinned by SHA-256 in `ci.json`.
+No private game DLLs or personal access token are required for the build.
 
-Для локального повторения установите Mono (`mcs`, `mono`, `monodis`) и выполните:
+To run the same pipeline locally, install Mono (`mcs`, `mono`, `monodis`) and run:
 
 ```sh
 python3 -m pip install -r requirements-ci.txt
 python3 scripts/ci.py check
 ```
 
-Пайплайн заново создаёт `dist/`, запускает доступные без настоящей игры
-проверки, валидирует метаданные и состав ZIP, записывает `dist/ci-report.json`.
-В отчёте отдельно перечислены интеграционные проверки, требующие настоящих
-KSP/Unity. Артефакт Actions содержит ZIP, SHA-256, `.ckan`, `.version` и отчёт.
+The pipeline recreates `dist/`, runs checks that do not require a live game,
+validates metadata and ZIP contents, and writes `dist/ci-report.json`. The report
+separately lists integration checks that require real KSP/Unity. The Actions
+artifact contains the ZIP, SHA-256 file, `.ckan`, `.version` and report.
 
-Для выпуска обновите версию в `release.json` и атрибутах сборки, выполните
-`python3 scripts/package.py --sync-metadata`, сохраните изменения коммитом
-и отправьте соответствующий тег `vX.Y.Z`. Тег должен точно совпадать с версией
-в манифесте. Публикация разрешена только после успешной сборки по push тега
-в соответствующий репозиторий `belpyro`; PR, форки и ручная проверка не публикуют
-релиз. Сначала создаётся draft, затем проверяются хеши всех загруженных файлов,
-и только после этого релиз становится публичным. Повторный запуск может
-восстановить draft, но не заменяет файлы существующего публичного релиза.
+To release, update `release.json` and assembly versions, synchronize metadata
+with `python3 scripts/package.py --sync-metadata`, commit the changes and push
+a matching `vX.Y.Z` tag. The tag must exactly match the manifest version.
+Publication requires a successful build triggered by a tag push to this mod's
+`belpyro` repository; PRs, forks and manual checks do not publish releases.
+A draft is created first, all uploaded file hashes are checked, and only then
+is the release made public. Retries may repair a draft but never replace files
+in an existing public release.
