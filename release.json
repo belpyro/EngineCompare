@@ -1,0 +1,36 @@
+{
+  "identifier": "EngineCompare",
+  "name": "Engine Compare",
+  "version": "0.1.0",
+  "author": "belpyro",
+  "license": "MIT",
+  "ksp_version": "1.12.5",
+  "abstract": "Compare engines and RealFuels configurations in the VAB and SPH.",
+  "description": "Compare engines and RealFuels configurations in the VAB and SPH. Tested with KSP 1.12.5.",
+  "tags": [
+    "plugin",
+    "editor",
+    "information"
+  ],
+  "plugins": [
+    "EngineCompare.dll"
+  ],
+  "resources": [
+    "EngineCompare.cfg",
+    "EngineCompare.version"
+  ],
+  "documents": [
+    "README.md",
+    "LICENSE"
+  ],
+  "depends": [
+    {
+      "name": "ModuleManager"
+    }
+  ],
+  "suggests": [
+    {
+      "name": "RealFuels"
+    }
+  ]
+}
